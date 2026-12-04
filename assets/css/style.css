@@ -1,0 +1,374 @@
+/* APS website — shared stylesheet.
+   Tokens from Figma (file mCW55bRvdHpsjcB1ui7cc4): get_design_context + get_variable_defs.
+   Headline Roboto 28px/36px, body Inter 20px/500/1.5, small Inter 16px/500/1.5.
+   ponytail: vanilla CSS only — no framework, no build step. Google Fonts with
+   system-font fallback so the site still renders offline. */
+/* Self-hosted fonts (Google Fonts woff2, variable fonts — one file covers all
+   weights, so no external request and no console error offline). */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('../fonts/Inter-400.woff2') format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url('../fonts/Montserrat-400.woff2') format('woff2')}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url('../fonts/Roboto-400.woff2') format('woff2')}
+@font-face{font-family:'Abel';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/Abel-400.woff2') format('woff2')}
+
+:root{
+  --blue:#0f5592; --blue-deep:#113c91; --nav-text:#193178; --sky:#1279c8;
+  --bright:#1c92ec; --gold:#c6a31a; --ink:#221e1e; --body:#454545;
+  --navy:#01185d; --navy-2:#132c77; --teal:#1ab9c7; --sage:#86b8ab;
+  --aba:#53cbf7; --ot:#95ca67; --st:#688ef7; --precise:#d9a64f; --prep:#1c8782;
+  --line:#f5f5f5; --paper:#fff; --muted:#f7f7f7;
+  --font-body:'Inter',system-ui,-apple-system,'PingFang HK','Microsoft JhengHei',sans-serif;
+  --font-head:'Roboto','Inter',system-ui,sans-serif;
+  --font-blog:'Montserrat','Inter',sans-serif;
+  --font-abel:'Abel','Inter',sans-serif;
+  --wrap:1440px; --pad:70px;
+  --radius:25px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+/* ponytail: Figma paper texture (asset 2b9b7cc7, 512x1024) tiled at natural size
+   under the whole site; near-white so text stays crisp. Ceiling: none — this is the Figma asset. */
+body{margin:0;font-family:var(--font-body);font-size:20px;font-weight:500;line-height:1.5;color:var(--body);background:#fbfaf7 url('../images/2b9b7cc7-2dae-493b-ab98-c2016d99bc28.jpg') repeat;background-size:512px 1024px;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-body);color:var(--blue);line-height:1.08;margin:0}
+p{margin:0 0 1em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.section{padding:80px 0}
+.section-title{font-size:48px;font-weight:700;letter-spacing:-.96px;color:var(--blue)}
+.section-title.center{text-align:center}
+.eyebrow{font-size:20px;font-weight:600;color:var(--sky);text-transform:uppercase;letter-spacing:.04em}
+.lead{font-family:var(--font-head);font-size:28px;line-height:36px;color:var(--body)}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--blue);color:#fff;padding:12px 20px;z-index:200}
+.skip-link:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
+
+/* ---------- Header (Figma Navigation 5:137 / 5:357 — same on every page) ---------- */
+.site-header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;gap:32px;min-height:212px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;flex:none}
+.brand img{height:171px;width:auto}
+.main-nav{margin-left:auto;display:flex;align-items:center;gap:48px}
+.main-nav a{text-decoration:none;color:var(--nav-text);font-size:20px;font-weight:500;line-height:1.5;white-space:nowrap}
+.main-nav a:hover,.main-nav a[aria-current="page"]{color:var(--blue);text-decoration:underline;text-underline-offset:6px}
+.main-nav a.btn-primary{color:#fff}
+.main-nav a.btn-primary:hover{color:#fff;text-decoration:none}
+.main-nav a.nav-media{line-height:1.25;text-align:left}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-family:var(--font-body);font-weight:500;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.btn-primary{background:var(--blue);color:#fff;font-size:16px;padding:14px 24px}
+.btn-primary:hover{background:var(--blue-deep)}
+.btn-gold{background:var(--gold);color:#fff;font-size:16px;padding:15px 12px;min-width:53px}
+.btn-gold:hover{filter:brightness(.95)}
+.btn-pill{background:var(--blue);color:#fff;border-radius:60px;padding:13px 28px;font-family:var(--font-abel);font-size:24px;line-height:1.08}
+.btn-pill:hover{background:var(--blue-deep)}
+.nav-toggle{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:20px;cursor:pointer;color:var(--nav-text)}
+
+/* ---------- Hero ---------- */
+/* ponytail: diagonal hero bottom edge measured from Figma landing-5-42-full.png
+   (photo node 5:54, 1440x989 at y208): bottom edge runs left-low to right-high,
+   96.1% of photo height at x=0 down to 73.3% at x=1440 (linear within 0.005).
+   clip-path on the photo does the whole slope in one property; the section
+   background below the cut is paper white, as in Figma. Badge 5:58 is a
+   286x274 overflow-hidden window over the same full-logo file, img anchored
+   left at 274px tall — the shield is the left ~48% of that file, exactly as
+   Figma renders it (img 207% wide in a 284px window). The -0.49deg Figma
+   rotation is skipped: sub-pixel at this size, no visual difference.
+   Copy position is Figma 5:55: right edge 1356px (right:84px), bottom 933px
+   (bottom:264px of the 989px photo). Ceiling: none — this is the Figma geometry. */
+.hero{position:relative;overflow:hidden;background:transparent}
+.hero img.hero-photo{width:100%;height:989px;object-fit:cover;object-position:center;clip-path:polygon(0 0,100% 0,100% 73.3%,0 96.1%)}
+.hero-copy{position:absolute;right:84px;bottom:264px;max-width:1049px;text-align:right;color:#fff}
+.hero-copy h1{color:#fff;font-size:48px;font-weight:600;letter-spacing:-.96px;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hero-badge{position:absolute;right:58px;top:253px;width:286px;height:274px;overflow:hidden;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+.hero-badge img{height:274px;width:auto;max-width:none;margin-top:3px}
+/* ---------- Plain page head (Figma: titles sit directly on the paper texture) ---------- */
+/* ponytail: Figma page titles are 40px Inter Bold #113c91, centred, ~128px below the
+   212px nav (gallery 55:90 y340, parents 55:88 y341, about 47:25 y331). */
+.page-head{padding:128px 0 8px;text-align:center}
+.page-head h1{font-size:40px;font-weight:700;color:#113c91;letter-spacing:0}
+.page-head .page-lead{font-family:var(--font-head);font-size:28px;line-height:36px;color:#0f5592;max-width:917px;margin:24px auto 0}
+.page-head--about{position:relative}
+.page-head--about .btn-figma{position:absolute;left:calc(50% + 268px);top:120px}
+/* Figma gradient buttons (about 35:59, course 5:228): 145x58, radius 8, Montserrat 20px. */
+.btn-figma{display:inline-flex;align-items:center;justify-content:center;min-width:145px;height:58px;padding:12px 24px;border:0;border-radius:8px;cursor:pointer;text-decoration:none;font-family:var(--font-blog);font-size:20px;color:#fff;background:linear-gradient(114deg,#49bbbd 20.6%,#0a7c7e 100%);box-shadow:0 10px 15px rgba(19,108,181,.2)}
+.btn-figma--blue{background:linear-gradient(111deg,#136cb5 20.6%,#49bbbd 100%)}
+.h2-40{font-size:40px;color:#113c91}
+
+/* ---------- Blog cards (Landing 5:59) ---------- */
+.blog-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:54px}
+.blog-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 24px rgba(17,60,145,.08);display:flex;flex-direction:column}
+.blog-card img{width:100%;height:295px;object-fit:cover}
+.blog-card .card-body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.blog-card h3{font-size:24px;font-weight:700;color:var(--blue);line-height:1.25}
+.blog-card p{font-family:var(--font-blog);font-size:20px;font-weight:400;color:#222;line-height:1.5}
+.blog-card .btn{margin-top:auto;align-self:flex-start;background:var(--blue);color:#fff;border-radius:19px;padding:13px 28px;font-size:20px}
+
+/* ---------- Advantages (Landing 33:24) ---------- */
+.advantages{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;text-align:center}
+.advantage h3{font-size:20px;font-weight:600;color:var(--sky);text-transform:uppercase;line-height:1.4}
+.advantage p{font-size:16px;font-weight:500;color:var(--ink);margin-top:12px}
+
+/* ---------- Alternating feature rows (Landing) ---------- */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:48px 0}
+.feature--img702{grid-template-columns:1fr 702px}
+.feature--img650{grid-template-columns:650px 1fr}
+.feature img{width:100%;height:409px;object-fit:cover}
+.feature .img-tl{border-radius:100px 8px 8px 8px}
+.feature .img-tr{border-radius:8px 100px 8px 8px}
+.feature h2{font-size:48px;font-weight:600;letter-spacing:-.96px;color:var(--blue);margin-bottom:24px}
+.feature .lead{margin:0}
+
+/* ---------- Community map (Landing 59:2 / 61:288) ---------- */
+.map-block img{width:1312px;max-width:calc(100% + 12px);margin-left:-6px;border-radius:64px;object-fit:cover}
+.map-block h2{font-size:40px;font-weight:700;color:var(--bright);text-align:center;margin:48px 0 8px}
+.map-block .addr{font-size:40px;color:var(--nav-text);text-align:center;margin:0 0 48px}
+.map-block .lead{max-width:1240px;margin:0 auto}
+
+/* ---------- About ---------- */
+.about-intro{display:grid;grid-template-columns:702px 1fr;gap:64px;align-items:center}
+.about-intro--flip{grid-template-columns:1fr 702px}
+.about-intro img{border-radius:8px 100px 8px 8px;width:100%;height:527px;object-fit:cover;box-shadow:0 4px 4px rgba(0,0,0,.25)}
+.values{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.values li{padding-left:28px;position:relative;font-size:20px}
+.values li::before{content:"✓";position:absolute;left:0;color:var(--sky);font-weight:700}
+.quote-card{border-radius:24px;color:#fff;padding:8px;display:grid;grid-template-columns:323px 1fr;gap:32px;align-items:center;box-shadow:0 4px 4px rgba(0,0,0,.5);margin:24px 0}
+.quote-card--flip{grid-template-columns:1fr 323px}
+.quote-card.teal{background:var(--teal)}
+.quote-card.sage{background:var(--sage)}
+.quote-card h2{color:#fff;font-size:36px;margin-bottom:16px}
+.quote-card .lead{color:#fff}
+.quote-card .quote-text{padding:32px 40px 32px 8px}
+.quote-card img{width:323px;height:404px;object-fit:cover;border-radius:8px}
+.team-grid{display:grid;grid-template-columns:repeat(3,274px);justify-content:center;gap:80px 75px}
+.team-card{text-align:center}
+.team-card img{width:274px;max-width:100%;height:343px;object-fit:cover;border-radius:8px;margin:0 auto}
+.team-card h3{font-size:24px;color:var(--nav-text);margin-top:16px}
+.team-card p{font-size:20px;color:var(--body);margin:4px 0 0}
+.course-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.course-card{background:var(--prep);color:#fff;border-radius:24px;padding:40px}
+.course-card h3{color:#fff;font-size:32px;margin-bottom:16px}
+.course-card p{color:#eaf6f5}
+.band{color:#fff;padding:96px 0;margin:0;min-height:830px;display:flex;align-items:center}
+.band h2{color:#fff;font-family:var(--font-abel);font-size:64px;font-weight:400;margin-bottom:24px}
+.band.precise h2{font-size:48px}
+.band p{color:#fff;font-family:var(--font-blog);font-size:32px;line-height:1.25}
+.band .band-detail p{font-size:20px;line-height:1.5}
+.band.aba{background:var(--aba)}
+.band.ot{background:var(--ot)}
+.band.st{background:var(--st)}
+.band.precise{background:var(--precise)}
+.band>.wrap{align-self:center;width:100%}
+.band-inner{display:grid;grid-template-columns:1fr 314px;gap:64px;align-items:center}
+.band-inner--flip{grid-template-columns:314px 1fr}
+/* ponytail: Figma pill photos are 314x632, radius 192px, with a 3px #24485d frame
+   offset 16px left / 7px up (about 5:272). One ::before does the frame. */
+.band-img{position:relative}
+.band-img::before{content:"";position:absolute;left:-16px;top:-7px;width:100%;height:100%;border:3px solid #24485d;border-radius:192px}
+.band-img img{position:relative;z-index:1;width:314px;height:632px;object-fit:cover;border-radius:192px}
+.band-img--narrow img{width:298px}
+.band-img--narrow::before{width:298px}
+.academy-card{background:#fff;border-radius:24px;width:268px;height:108px;display:flex;align-items:center;justify-content:center;margin-top:32px}
+.academy-card img{width:255px;height:84px;object-fit:contain}
+.team-points{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:24px}
+.team-points li{display:grid;grid-template-columns:55px 1fr;gap:32px;align-items:start;font-family:var(--font-blog);font-size:32px;line-height:1.4;color:var(--body)}
+.team-points li::before{content:"";width:55px;height:55px;border-radius:50%;background:#9ddad5;flex:none}
+.org-logos{display:flex;gap:48px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.org-logos img{width:auto}
+.org-logos img.logo-bridge{height:227px}
+.org-logos img.logo-aoipui{height:186px}
+
+/* ---------- Admissions ---------- */
+/* ponytail: Figma steps (admissions 52:198-52:230) are one placed graphic: white tube
+   e63077a3 (1191x340) + rainbow wave vector 2990f6d8 (1135x294) + four vector digits
+   (ab5fc391/fc886464/2f98d1c5/79f0649c) on the wave + labels alternating above/below.
+   Positions are % of the 1440-wide page, inside a 440px-tall visual (Figma y1222-1662).
+   The ~20 tiny decorative vectors are omitted: same silhouette, less DOM weight. */
+.steps-visual{position:relative;height:440px;max-width:1440px;margin:24px auto 0}
+.steps-wave-img{position:absolute;left:50%;top:57px;transform:translateX(-50%);width:1191px;max-width:100%;height:340px;object-fit:fill}
+.steps-rainbow{position:absolute;left:calc(50% + 6px);top:71px;transform:translateX(-50%);width:1135px;max-width:96%}
+.steps-digit{position:absolute;top:159px;transform:translateX(-50%);height:115px;width:auto}
+.steps-label{position:absolute;transform:translateX(-50%);font-size:32px;font-weight:700;white-space:nowrap;text-align:center}
+.steps-label--top{top:0}
+.steps-label--bottom{top:391px}
+.steps-label.c1{color:#ff7e00}.steps-label.c2{color:#29ae85}.steps-label.c3{color:#0487e8}.steps-label.c4{color:#f13c79}
+/* Figma geometric mosaic band (admissions 5:429-5:457): two rows of 88px tiles on a
+   1440x177 strip — triangles, circles, quarter-circles and solid blocks. Tiles are
+   generated in the HTML from the Figma node list; on small screens the strip scales. */
+.pattern-band{position:relative;height:177px;overflow:hidden}
+.mosaic{position:absolute;left:0;top:0;width:1440px;height:177px}
+.mosaic .tile{position:absolute;width:88px;height:88px}
+.mosaic .tile img{width:100%;height:100%;display:block}
+.fee{text-align:center;max-width:1100px;margin:0 auto}
+.fee h2{color:#136cb5}
+.fee p{font-family:var(--font-abel);font-size:36px;line-height:2.009;color:var(--body)}
+
+/* ---------- Testimonials / Parents ---------- */
+.testimonials{padding-left:86px}
+.testimonial{margin:0 0 72px}
+.testimonial .testi-head{display:flex;align-items:center;gap:24px;font-family:var(--font-abel);font-size:40px;line-height:1.079;color:#454545;margin-bottom:24px}
+.testimonial .testi-head img{width:55px;height:55px;flex:none}
+.testimonial blockquote{margin:0;font-family:var(--font-abel);font-size:24px;line-height:2.009;color:#454545}
+.testimonial blockquote p{margin:0 0 1em}
+.media-grid{display:grid;grid-template-columns:repeat(3,314px);justify-content:center;gap:49px;max-width:1040px;margin:32px auto 0}
+.media-card{position:relative;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 100px 80px rgba(0,0,0,.02),0 20px 13px rgba(0,0,0,.02)}
+.media-card img{width:314px;height:457px;object-fit:cover;border-radius:24px}
+.media-card .cap{position:absolute;left:0;right:0;bottom:0;height:130px;background:#fff;border-radius:0 0 24px 24px;padding:27px 20px 0}
+.media-card .cap-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.media-card .cap h3{font-size:18px;font-weight:500;color:#5e6282}
+.media-card .cap .price{font-size:18px;font-weight:500;color:#5e6282;white-space:nowrap}
+.media-card .cap-row2{display:flex;align-items:center;gap:14px;margin-top:20px;font-size:16px;font-weight:500;color:#5e6282}
+.media-card .cap-row2 img{width:20px;height:20px;border-radius:0}
+
+/* ---------- Gallery ---------- */
+.album{display:block;position:relative;border-radius:12px;overflow:hidden;max-width:1143px;margin:0 auto 24px;text-decoration:none}
+.album img{width:100%;height:251px;object-fit:cover}
+.album span{position:absolute;left:24px;top:24px;color:#fff;font-size:20px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.album .count{left:auto;right:24px;top:auto;bottom:24px;font-size:16px}
+.photos-label{font-size:24px;color:#c4c4c4;text-align:center;margin:48px 0 24px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;max-width:1148px;margin:0 auto}
+.photo-grid button{border:0;padding:0;cursor:pointer;background:none}
+.photo-grid img{width:100%;height:374px;object-fit:cover;border-radius:4px}
+.lightbox{position:fixed;inset:0;background:rgba(1,24,93,.92);display:none;align-items:center;justify-content:center;z-index:300;padding:24px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1100px,92vw);max-height:86vh;object-fit:contain;border-radius:8px}
+.lightbox button{position:absolute;background:var(--gold);color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:18px;cursor:pointer}
+.lightbox .lb-close{top:20px;right:20px}
+.lightbox .lb-prev{left:20px;top:50%}
+.lightbox .lb-next{right:20px;top:50%}
+
+/* ---------- Contact ---------- */
+.contact-layout{display:grid;grid-template-columns:709px 447px;justify-content:space-between;gap:24px;align-items:start}
+.contact-photo{position:relative;margin-left:-29px}
+.contact-photo .bars{position:absolute;inset:-40px -20px auto auto;width:60%;height:120%;background:repeating-linear-gradient(-45deg,transparent 0 60px,rgba(83,203,247,.35) 60px 110px);z-index:0;border-radius:24px}
+.contact-photo img{position:relative;z-index:1;width:709px;height:642px;object-fit:cover;border-radius:50%}
+.contact-title{font-size:64px;color:#0f1ea0}
+.contact-sub{font-size:16px;font-weight:700;color:#656ed3;margin-top:12px}
+.section--tight{padding-top:32px}
+.contact-form label{display:block;font-size:16px;margin:0 0 6px}
+.contact-form input,.contact-form textarea{width:100%;height:45px;border:1px solid #656ed3;border-radius:50px;padding:12px 20px;font:inherit;font-size:16px;margin-bottom:20px}
+.contact-form textarea{border-radius:20px;height:138px;min-height:138px;resize:vertical}
+.contact-form .btn-submit{background:#113c91;border-radius:12px;min-width:173px;height:38px;padding:7px 24px;font-size:16px;margin-left:auto;display:block}
+.contact-form .field-error{color:#b00020;font-size:14px;margin:-14px 0 14px;display:none}
+.contact-form .field-error.show{display:block}
+.form-success{display:none;background:#eaf6f5;border:1px solid var(--prep);border-radius:16px;padding:32px;text-align:center}
+.form-success.show{display:block}
+.form-success h2{color:var(--prep)}
+
+/* ---------- Footer (Figma Section 50:153 / 35:24 — same on every page) ---------- */
+.site-footer{position:relative;background:linear-gradient(180deg,rgba(122,133,169,.6) 0%,rgba(19,44,119,.85) 44%,var(--navy) 80%);color:#fff;overflow:hidden}
+.site-footer::before{content:"";position:absolute;inset:0;background:url('../images/1f3a34ea-8de6-4027-973b-01739494c4f1.jpg') center/cover;opacity:.1;pointer-events:none}
+.site-footer .wrap{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;padding-top:56px;padding-bottom:24px}
+.site-footer h2{color:#fff;font-size:32px;font-weight:700;margin:20px 0 16px}
+.site-footer .contact-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.site-footer .contact-list li{display:flex;align-items:center;gap:10px}
+.contact-list img.c-icon{flex:none;width:20px;height:20px}
+.site-footer .contact-list a{color:#fff;text-decoration:none}
+.site-footer .contact-list a:hover{text-decoration:underline}
+.site-footer .quick-links{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.site-footer .quick-links a{color:#fff;text-decoration:none;font-size:20px}
+.site-footer .quick-links a:hover{text-decoration:underline}
+.site-footer .quick-links h3{color:#fff;font-size:24px} /* Figma uses #20326f, unreadable on the navy gradient here */
+.site-footer .social{display:flex;gap:24px;align-items:center;margin-top:28px}
+.site-footer .social a,.site-footer .social button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);border:0;cursor:pointer;color:#fff;text-decoration:none;font-size:18px}
+.site-footer .social a:hover,.site-footer .social button:hover{background:rgba(255,255,255,.28)}
+.site-footer .fine{position:relative;border-top:1px solid rgba(255,255,255,.25);padding:16px 0;text-align:center;font-size:14px;color:#dbe7f5}
+/* ponytail: Figma's back-to-top is a static gold square inside the footer
+   (60x60, radius 10, arrow 44x44), not a floating button. It sits in the footer
+   flow at right:55px / bottom:145px of the 500px footer. The scroll listener in
+   main.js still toggles .show, which is now a no-op. */
+.back-to-top{position:absolute;right:55px;bottom:145px;z-index:5;background:var(--gold);color:#fff;border:0;border-radius:10px;width:60px;height:60px;font-size:28px;cursor:pointer;display:block;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.back-to-top.show{display:block}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 24px;border-radius:12px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:400;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .main-nav{gap:28px}
+  .main-nav a{font-size:18px}
+  .advantages{grid-template-columns:repeat(3,1fr)}
+  .team-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  :root{--pad:20px}
+  body{font-size:17px}
+  .section{padding:56px 0}
+  .section-title{font-size:34px}
+  .site-header .wrap{min-height:84px}
+  .brand img{height:56px}
+  .nav-toggle{display:block}
+  .main-nav{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line);display:none}
+  .main-nav.open{display:flex}
+  .main-nav a{padding:12px 0;font-size:18px}
+  .main-nav a.nav-media{line-height:1.5}
+  .hero img.hero-photo{height:420px}
+  /* ponytail: mobile diagonal cuts the photo to 73.3% (308px) at the right edge,
+     so the copy needs bottom:130px to sit on the photo, not on white paper.
+     3 lines at 24px ≈ 83px tall: copy spans y 207–290 of the 420px photo. */
+  .hero-copy{right:20px;left:20px;bottom:130px;text-align:right}
+  .hero-copy h1{font-size:24px}
+  .hero-badge{display:none}
+  .blog-grid,.media-grid,.photo-grid{grid-template-columns:1fr}
+  .blog-grid{gap:24px}
+  .media-grid{max-width:420px;gap:24px}
+  .media-card img{width:100%;height:420px}
+  .photo-grid img{height:auto;aspect-ratio:1/1}
+  .page-head{padding:64px 0 8px}
+  .page-head h1{font-size:32px}
+  .page-head--about .btn-figma{position:static;margin-top:16px}
+  .band{min-height:0;padding:56px 0}
+  .band-inner,.band-inner--flip{grid-template-columns:1fr}
+  .band h2{font-size:40px}
+  .band.precise h2{font-size:32px}
+  .band p{font-size:20px}
+  .band-img img{width:100%;max-width:314px;height:auto;aspect-ratio:314/632;margin:0 auto}
+  .band-img--narrow img{max-width:298px}
+  .team-points li{font-size:20px;grid-template-columns:40px 1fr;gap:16px}
+  .team-points li::before{width:40px;height:40px}
+  .contact-layout{grid-template-columns:1fr}
+  .contact-photo{margin-left:0}
+  .contact-photo img{width:100%;height:auto;aspect-ratio:709/642}
+  .contact-title{font-size:40px}
+  .fee p{font-size:20px}
+  .fee a[href^="tel:"]{white-space:nowrap}
+  /* ponytail: mobile steps = the 1440px Figma stage at zoom .5 inside a
+     horizontal scroller (labels 16px, digits ~57px, wave intact). Ceiling:
+     pre-2024 browsers ignore zoom, so the 1440 stage stays full-size but
+     still scrollable — no layout break. Upgrade: container-query units
+     (cqw) once the stage is rebuilt without inline left offsets. */
+  .steps-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .steps-visual{width:1440px;max-width:none;height:440px;margin:0;zoom:.5}
+  .pattern-band{height:46px}
+  .mosaic{transform:scale(.26);transform-origin:top center;left:50%;margin-left:-720px}
+  .back-to-top{right:16px;bottom:16px;width:48px;height:48px}
+  .back-to-top img{width:36px;height:36px}
+  .testimonials{padding-left:0}
+  .testimonial .testi-head{font-size:28px}
+  .testimonial blockquote{font-size:18px}
+  .advantages{grid-template-columns:1fr 1fr}
+  .feature,.feature--img702,.feature--img650{grid-template-columns:1fr;gap:24px}
+  .feature img{height:280px}
+  .feature h2{font-size:32px}
+  .about-intro,.about-intro--flip{grid-template-columns:1fr;gap:32px}
+  .quote-card,.quote-card--flip{grid-template-columns:1fr;padding:24px}
+  .quote-card img{width:100%;height:280px}
+  .quote-card .quote-text{padding:16px 8px}
+  .team-grid{grid-template-columns:repeat(2,1fr);gap:48px 24px}
+  .course-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .site-footer .wrap{grid-template-columns:1fr}
+  .map-block h2,.map-block .addr{font-size:28px}
+  .map-block img{border-radius:24px;width:100%;max-width:100%;margin-left:0}
+}
+@media (max-width:480px){
+  .advantages{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr}
+  .step .num{font-size:72px}
+  .blog-card img{height:220px}
+}
+
+/* Contact page list sits on white: give the white Figma icons a blue disc. */
+main .contact-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+main .contact-list li{display:flex;align-items:center;gap:10px}
+main .contact-list img.c-icon{background:var(--blue);border-radius:50%;padding:4px}
+main .contact-list a{color:var(--blue)}
