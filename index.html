@@ -22,19 +22,43 @@
       <a href="parents-resources.html">愛培社群</a>
       <a class="nav-media" href="gallery.html">媒體資料庫<br>及聯絡我們</a>
       <a class="btn btn-primary" href="contact.html">聯絡招生處</a>
-      <button class="btn btn-gold" type="button" data-toast="英文版即將推出，敬請留意。English version coming soon.">Eng</button>
+      <button class="btn btn-gold" type="button" data-lang-toggle aria-label="Switch to English">Eng</button>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <!-- Hero: Figma 5:54 Homepage photos 1 (the 5:43 hero frame is hidden in Figma, so 5:54 is the visible hero photo). -->
-  <section class="hero" aria-label="學校簡介">
-    <img class="hero-photo" src="assets/images/1acb6b42-c4f4-462f-b19c-eeb72140ff1c.png" alt="愛培學校學生作品 — 星空主題畫作" width="1600" height="1131">
-    <div class="hero-copy">
-      <h1>Building Skills, Behaviours and Bright Future<br>培養技能、行為和美好未來</h1>
+  <!-- Hero: Full-width auto-scrolling carousel -->
+  <section class="hero" aria-label="學校簡介" aria-roledescription="carousel">
+    <div class="hero-carousel" id="hero-carousel">
+      <div class="hero-track">
+        <div class="hero-slide">
+          <img class="hero-photo" src="assets/images/1acb6b42-c4f4-462f-b19c-eeb72140ff1c.png" alt="愛培學校學生作品 — 星空主題畫作" width="1600" height="1131">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-photo" src="assets/images/79eb32b6-063f-472e-81ae-2e11a4d32c00.jpg" alt="愛培學校校園環境" width="1600" height="1200" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-photo" src="assets/images/382c6dd6-57f0-40ba-ae51-ad595c99565f.jpg" alt="學生使用手提電腦學習" width="1600" height="1200" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-photo" src="assets/images/353bbd2d-6c67-4cf5-85d4-3177c1cbeae2.jpg" alt="課堂使用平板電腦展示圖表" width="1600" height="1200" loading="lazy">
+        </div>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1>Building Skills, Behaviours and Bright Future<br>培養技能、行為和美好未來</h1>
+      </div>
+      <div class="hero-badge" aria-hidden="true"><img src="assets/images/0e4f7dab-a682-41fe-a9a3-455b01ea3a76.png" alt=""></div>
+      <button class="hero-arrow hero-arrow--prev" type="button" aria-label="上一張相片">‹</button>
+      <button class="hero-arrow hero-arrow--next" type="button" aria-label="下一張相片">›</button>
+      <div class="hero-dots" role="tablist" aria-label="選擇輪播相片">
+        <button class="hero-dot is-active" type="button" role="tab" aria-selected="true" aria-label="第 1 張" data-slide="0"></button>
+        <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="第 2 張" data-slide="1"></button>
+        <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="第 3 張" data-slide="2"></button>
+        <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="第 4 張" data-slide="3"></button>
+      </div>
     </div>
-    <div class="hero-badge" aria-hidden="true"><img src="assets/images/0e4f7dab-a682-41fe-a9a3-455b01ea3a76.png" alt=""></div>
   </section>
 
   <!-- Our Blog: Figma 5:59 -->

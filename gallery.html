@@ -21,7 +21,7 @@
       <a href="parents-resources.html">愛培社群</a>
       <a class="nav-media" href="gallery.html" aria-current="page">媒體資料庫<br>及聯絡我們</a>
       <a class="btn btn-primary" href="contact.html">聯絡招生處</a>
-      <button class="btn btn-gold" type="button" data-toast="英文版即將推出，敬請留意。English version coming soon.">Eng</button>
+      <button class="btn btn-gold" type="button" data-lang-toggle aria-label="Switch to English">Eng</button>
     </nav>
   </div>
 </header>
@@ -33,42 +33,51 @@
     </div>
   </div>
 
-  <!-- Albums: Figma 5:607–5:624 -->
-  <section class="section" aria-label="相簿">
+  <!-- Event Albums: Original banner images with text titles; photos open in modal on click -->
+  <section class="section" aria-label="活動相簿分類">
     <div class="wrap">
-      <div>
-        <a class="album" href="#photos"><img src="assets/images/31bc26f1-4938-4d52-8b94-a4a4fb9d5778.jpg" alt="2025 Movie Day" width="1600" height="900" loading="lazy"><span>2025 Movie Day</span></a>
-        <a class="album" href="#photos"><img src="assets/images/3964c8e7-815d-4573-b64f-f6e770ec6201.jpg" alt="APS School Facilities" width="1600" height="900" loading="lazy"><span>APS School Facilities</span></a>
-        <a class="album" href="#photos"><img src="assets/images/8b8dff6a-98ea-4e67-8112-9495ff74f452.jpg" alt="Student Art Work" width="1600" height="900" loading="lazy"><span>Student Art Work</span></a>
-        <a class="album" href="#photos"><img src="assets/images/d837377f-7562-4098-8f9e-946c8592cd3c.jpg" alt="Camping" width="1600" height="900" loading="lazy"><span>Camping</span><span class="count">102 photos</span></a>
-      </div>
-    </div>
-  </section>
+      <div class="album-list" id="folder-grid">
+        <button class="album folder-card" type="button" aria-haspopup="dialog" data-folder-title="2025 Movie Day" data-folder-count="4 張精選相片" data-photos='[{"src":"assets/images/31bc26f1-4938-4d52-8b94-a4a4fb9d5778.jpg","alt":"2025 Movie Day 封面"},{"src":"assets/images/71932238-a2e3-46e1-b0de-fdcf3631c511.jpg","alt":"Movie Day 活動相片 1"},{"src":"assets/images/7742eb5c-9d8d-44b6-bb45-21ee1c507be0.jpg","alt":"Movie Day 活動相片 2"},{"src":"assets/images/02af3a77-e02b-4347-a4e2-aa39e3f7d9a9.jpg","alt":"Movie Day 活動相片 3"}]'>
+          <img src="assets/images/31bc26f1-4938-4d52-8b94-a4a4fb9d5778.jpg" alt="2025 Movie Day" width="1600" height="900" loading="lazy">
+          <span class="album-scrim" aria-hidden="true"></span>
+          <span class="album-title">2025 Movie Day</span>
+        </button>
 
-  <!-- Photos: Figma 5:624 Group 23, Rectangle7–18.
-       ponytail: Figma's 12 grid photos are stock images, not school photos, and
-       Figma does not map them to albums. Kept verbatim for 1:1 fidelity — replace
-       with real school photos before publish. Ceiling: Vincent supplies the set. -->
-  <section class="section" id="photos" aria-labelledby="photos-title">
-    <div class="wrap">
-      <p class="photos-label" id="photos-title">Photos</p>
-      <div class="photo-grid" id="photo-grid" style="margin-top:32px">
-        <button type="button" data-full="assets/images/71932238-a2e3-46e1-b0de-fdcf3631c511.jpg"><img src="assets/images/71932238-a2e3-46e1-b0de-fdcf3631c511.jpg" alt="相片 1" width="1200" height="900" loading="lazy"></button>
-        <button type="button" data-full="assets/images/7742eb5c-9d8d-44b6-bb45-21ee1c507be0.jpg"><img src="assets/images/7742eb5c-9d8d-44b6-bb45-21ee1c507be0.jpg" alt="相片 2" width="1200" height="900" loading="lazy"></button>
-        <button type="button" data-full="assets/images/02af3a77-e02b-4347-a4e2-aa39e3f7d9a9.jpg"><img src="assets/images/02af3a77-e02b-4347-a4e2-aa39e3f7d9a9.jpg" alt="相片 3" width="1200" height="900" loading="lazy"></button>
-        <button type="button" data-full="assets/images/dbb04fd0-732a-42bd-8bd6-846bef7f040c.jpg"><img src="assets/images/dbb04fd0-732a-42bd-8bd6-846bef7f040c.jpg" alt="相片 4" width="1200" height="900" loading="lazy"></button>
-        <button type="button" data-full="assets/images/7155dbad-cc9a-47bd-9223-1db31f237a17.jpg"><img src="assets/images/7155dbad-cc9a-47bd-9223-1db31f237a17.jpg" alt="相片 5" width="1200" height="900" loading="lazy"></button>
-        <button type="button" data-full="assets/images/237b3bca-301e-41f0-b5fa-fbceacf26c6c.jpg"><img src="assets/images/237b3bca-301e-41f0-b5fa-fbceacf26c6c.jpg" alt="相片 6" width="1200" height="900" loading="lazy"></button>
-        <button type="button" data-full="assets/images/f2b47f2f-6189-4f83-b0d2-f5b31887a6e3.jpg"><img src="assets/images/f2b47f2f-6189-4f83-b0d2-f5b31887a6e3.jpg" alt="相片 7" width="1200" height="900" loading="lazy"></button>
-        <button type="button" data-full="assets/images/be6fd34f-c536-4c55-a511-3ebcc778a436.jpg"><img src="assets/images/be6fd34f-c536-4c55-a511-3ebcc778a436.jpg" alt="相片 8" width="1200" height="900" loading="lazy"></button>
-        <button type="button" data-full="assets/images/91f0e623-3160-4474-96f1-ec1b81082bf4.jpg"><img src="assets/images/91f0e623-3160-4474-96f1-ec1b81082bf4.jpg" alt="相片 9" width="1200" height="900" loading="lazy"></button>
-        <button type="button" data-full="assets/images/366a2753-cbfb-4335-be28-43e946da9ad4.jpg"><img src="assets/images/366a2753-cbfb-4335-be28-43e946da9ad4.jpg" alt="相片 10" width="1200" height="900" loading="lazy"></button>
-        <button type="button" data-full="assets/images/7d7bf868-bc7f-4018-8a6c-3638e5b9e6d3.jpg"><img src="assets/images/7d7bf868-bc7f-4018-8a6c-3638e5b9e6d3.jpg" alt="相片 11" width="1200" height="900" loading="lazy"></button>
-        <button type="button" data-full="assets/images/ba58fb84-0755-42e8-a6d6-a26f86e6b084.jpg"><img src="assets/images/ba58fb84-0755-42e8-a6d6-a26f86e6b084.jpg" alt="相片 12" width="1200" height="900" loading="lazy"></button>
+        <button class="album folder-card" type="button" aria-haspopup="dialog" data-folder-title="APS School Facilities" data-folder-count="4 張精選相片" data-photos='[{"src":"assets/images/3964c8e7-815d-4573-b64f-f6e770ec6201.jpg","alt":"APS School Facilities 封面"},{"src":"assets/images/dbb04fd0-732a-42bd-8bd6-846bef7f040c.jpg","alt":"校園設施相片 1"},{"src":"assets/images/7155dbad-cc9a-47bd-9223-1db31f237a17.jpg","alt":"校園設施相片 2"},{"src":"assets/images/237b3bca-301e-41f0-b5fa-fbceacf26c6c.jpg","alt":"校園設施相片 3"}]'>
+          <img src="assets/images/3964c8e7-815d-4573-b64f-f6e770ec6201.jpg" alt="APS School Facilities" width="1600" height="900" loading="lazy">
+          <span class="album-scrim" aria-hidden="true"></span>
+          <span class="album-title">APS School Facilities</span>
+        </button>
+
+        <button class="album folder-card" type="button" aria-haspopup="dialog" data-folder-title="Student Art Work" data-folder-count="4 張精選相片" data-photos='[{"src":"assets/images/8b8dff6a-98ea-4e67-8112-9495ff74f452.jpg","alt":"Student Art Work 封面"},{"src":"assets/images/f2b47f2f-6189-4f83-b0d2-f5b31887a6e3.jpg","alt":"學生藝術作品 1"},{"src":"assets/images/be6fd34f-c536-4c55-a511-3ebcc778a436.jpg","alt":"學生藝術作品 2"},{"src":"assets/images/91f0e623-3160-4474-96f1-ec1b81082bf4.jpg","alt":"學生藝術作品 3"}]'>
+          <img src="assets/images/8b8dff6a-98ea-4e67-8112-9495ff74f452.jpg" alt="Student Art Work" width="1600" height="900" loading="lazy">
+          <span class="album-scrim" aria-hidden="true"></span>
+          <span class="album-title">Student Art Work</span>
+        </button>
+
+        <button class="album folder-card" type="button" aria-haspopup="dialog" data-folder-title="Camping" data-folder-count="102 photos（精選 4 張）" data-photos='[{"src":"assets/images/d837377f-7562-4098-8f9e-946c8592cd3c.jpg","alt":"Camping 封面"},{"src":"assets/images/366a2753-cbfb-4335-be28-43e946da9ad4.jpg","alt":"Camping 活動相片 1"},{"src":"assets/images/7d7bf868-bc7f-4018-8a6c-3638e5b9e6d3.jpg","alt":"Camping 活動相片 2"},{"src":"assets/images/ba58fb84-0755-42e8-a6d6-a26f86e6b084.jpg","alt":"Camping 活動相片 3"}]'>
+          <img src="assets/images/d837377f-7562-4098-8f9e-946c8592cd3c.jpg" alt="Camping" width="1600" height="900" loading="lazy">
+          <span class="album-scrim" aria-hidden="true"></span>
+          <span class="album-title">Camping</span>
+          <span class="count">102 photos</span>
+        </button>
       </div>
     </div>
   </section>
 </main>
+
+<div class="folder-modal" id="folder-modal" role="dialog" aria-modal="true" aria-labelledby="folder-modal-title">
+  <div class="folder-modal-dialog">
+    <div class="folder-modal-head">
+      <div>
+        <h2 id="folder-modal-title">相簿</h2>
+        <p class="folder-modal-sub" id="folder-modal-sub"></p>
+      </div>
+      <button class="folder-modal-close" type="button" aria-label="關閉相簿">✕</button>
+    </div>
+    <div class="folder-modal-grid" id="folder-modal-grid"></div>
+  </div>
+</div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="相片放大">
   <button class="lb-close" type="button" aria-label="關閉">✕</button>
